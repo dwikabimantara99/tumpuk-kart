@@ -476,6 +476,8 @@ export function stageShot(race, name) {
     player.drifting = true;
     player.driftTier = 2;
     player.driftCharge = 1.7;
+    player.boostT = 1.1;
+    player.boostTier = 2;
     player.steerVis = -0.8;
     player.sway = 0.62;
     player.item = 'apex-overdrive';

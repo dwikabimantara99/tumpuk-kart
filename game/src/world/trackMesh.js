@@ -223,12 +223,11 @@ export function buildItemBoxMesh() {
     new THREE.MeshBasicMaterial({ color: 0xe8452c }),
   );
   group.add(core);
-  const ring = new THREE.Mesh(
-    new THREE.TorusGeometry(1.25, 0.09, 8, 24),
+  const band = new THREE.Mesh(
+    new THREE.BoxGeometry(1.62, 0.34, 1.62),
     new THREE.MeshBasicMaterial({ color: 0xffffff }),
   );
-  ring.rotation.x = Math.PI / 2.4;
-  group.add(ring);
+  group.add(band);
   return group;
 }
 
