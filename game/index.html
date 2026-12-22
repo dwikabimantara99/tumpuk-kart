@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TUMPUK — Spice Stack Kart Grand Prix</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23e8452c'/></svg>">
+<style>
+  html, body { margin:0; height:100%; overflow:hidden; background:#8fd3f2;
+    font-family:"Trebuchet MS", system-ui, sans-serif; }
+  #view { position:fixed; inset:0; width:100%; height:100%; display:block; }
+  #hud { position:fixed; inset:0; pointer-events:none; color:#fff;
+    text-shadow:0 2px 0 rgba(20,40,60,.55), 0 0 12px rgba(20,40,60,.35); }
+  .corner { position:absolute; font-weight:800; letter-spacing:.04em; }
+  #posBox { top:14px; left:18px; font-size:44px; line-height:1; }
+  #posBox small { font-size:20px; opacity:.92; }
+  #lapBox { top:16px; right:18px; font-size:30px; text-align:right; line-height:1.15; }
+  #timeBox { font-size:21px; font-variant-numeric:tabular-nums; }
+  #itemBox { left:18px; bottom:16px; font-size:24px; background:rgba(16,42,66,.42);
+    border:3px solid rgba(255,255,255,.85); border-radius:14px; padding:8px 14px; }
+  #stackBox { right:18px; bottom:16px; font-size:26px; text-align:right;
+    background:rgba(16,42,66,.42); border:3px solid rgba(255,214,90,.95);
+    border-radius:14px; padding:8px 14px; }
+  #speedBox { right:18px; bottom:86px; font-size:22px; text-align:right;
+    font-variant-numeric:tabular-nums; }
+  #banner { position:absolute; top:16%; left:0; right:0; text-align:center;
+    font-size:64px; font-weight:900; letter-spacing:.06em; }
+  #subBanner { position:absolute; top:calc(16% + 78px); left:0; right:0;
+    text-align:center; font-size:26px; font-weight:800; }
+  #minimap { position:absolute; left:18px; bottom:92px; width:150px; height:110px;
+    background:rgba(16,42,66,.34); border-radius:12px; }
+  #menu { position:fixed; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:14px; color:#fff;
+    text-shadow:0 3px 0 rgba(20,40,60,.6); pointer-events:auto; }
+  #menu h1 { font-size:92px; margin:0; letter-spacing:.08em; font-weight:900; }
+  #menu p { font-size:24px; margin:0; font-weight:700; text-align:center; }
+  #menu button { pointer-events:auto; font:inherit; font-size:26px; font-weight:900;
+    color:#17324a; background:#ffd65a; border:4px solid #fff; border-radius:16px;
+    padding:12px 34px; cursor:pointer; box-shadow:0 6px 0 rgba(20,40,60,.45); }
+  #menu .cupLine { font-size:21px; background:rgba(16,42,66,.45);
+    border-radius:12px; padding:8px 18px; }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="TUMPUK kart racer game canvas"></canvas>
+<div id="hud" class="hidden">
+  <div class="corner" id="posBox">3<small>/8</small></div>
+  <div class="corner" id="lapBox">LAP 2/3<div id="timeBox">0:48.21</div></div>
+  <canvas id="minimap" width="300" height="220"></canvas>
+  <div class="corner" id="itemBox">ITEM —</div>
+  <div class="corner" id="speedBox">0 km/h</div>
+  <div class="corner" id="stackBox">STACK x0</div>
+  <div id="banner"></div>
+  <div id="subBanner"></div>
+</div>
+<div id="menu">
+  <h1>TUMPUK</h1>
+  <p>Every pickup stacks your spice crates higher and faster.<br>
+     One hard corner topples the stack.</p>
+  <div class="cupLine" id="cupLine">SPICE CUP · 8 tracks x 2 ways = 16 layouts · 8 racers · 48 medals</div>
+  <button id="startBtn" type="button">START RACE</button>
+  <p style="font-size:19px">WASD / arrows drive · SHIFT drift · SPACE item · mouse steer + click item</p>
+</div>
+<script src="./vendor/three.min.js"></script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
